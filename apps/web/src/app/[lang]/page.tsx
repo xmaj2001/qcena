@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar";
 import { PageTitle } from "@/components/page-title";
 import {
   FeaturedProducts,
+  ProductList,
   ProductSearch,
   SectionNewProducts,
   SectionRecommendedProducts,
@@ -14,10 +15,16 @@ import { constructMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<{
+    q?: string;
+    categoryId?: string;
+    storeId?: string;
+  }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { lang } = await params;
+
   if (!isValidLocale(lang)) return {};
 
   const dict = await getDictionary(lang as Locale);
@@ -30,9 +37,10 @@ export async function generateMetadata({ params }: PageProps) {
   });
 }
 
-export default async function HomePage({ params }: PageProps) {
+export default async function HomePage({ params, searchParams }: PageProps) {
   const { lang } = await params;
   // await new Promise((resolve) => setTimeout(resolve, 5000));
+  const resolvedSearchParams = await searchParams;
   const dict = await getDictionary(lang as Locale);
 
   return (
@@ -50,11 +58,14 @@ export default async function HomePage({ params }: PageProps) {
           title={dict.home.title}
           subtitle={dict.home.description}
         />
-        <CategoryGrid dictionary={dict.home.categories} />
+
+        <ProductList params={resolvedSearchParams} />
+
+        {/* <CategoryGrid dictionary={dict.home.categories} /> */}
         {/* Sessão de Novos Produtos */}
-        <SectionNewProducts dictionary={dict} lang={lang} />
+        {/* <SectionNewProducts dictionary={dict} lang={lang} /> */}
         {/* Sessão de Produtos Recomendados */}
-        <SectionRecommendedProducts dictionary={dict} lang={lang} />
+        {/* <SectionRecommendedProducts dictionary={dict} lang={lang} /> */}
         <Footer dictionary={dict.footer} lang={lang} />
       </div>
     </div>

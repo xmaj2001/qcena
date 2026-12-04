@@ -59,7 +59,7 @@ export function Navbar({ dictionary, lang, search, siteName }: NavbarProps) {
                   width={32}
                 />
               </Link>
-              <SidebarTrigger className="text-foreground" icon={<Menu />} />
+              {/* <SidebarTrigger className="text-foreground" icon={<Menu />} /> */}
               <div className="hidden items-center gap-3 lg:flex">
                 <nav
                   aria-label={dictionary.mainNavigation}
