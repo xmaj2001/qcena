@@ -93,6 +93,8 @@ export async function devCreateProduct(formData: FormData): Promise<void> {
   });
 
   updateTag("products");
+  updateTag("new-products");
+  updateTag("recommended-products");
   revalidatePath(`/${lang}/dev/products`);
   revalidatePath(`/${lang}/products`);
   redirect(`/${lang}/dev/products`);
@@ -140,6 +142,8 @@ export async function devUpdateProduct(id: string, formData: FormData): Promise<
   });
 
   updateTag("products");
+  updateTag("new-products");
+  updateTag("recommended-products");
   revalidatePath(`/${lang}/dev/products`);
   revalidatePath(`/${lang}/products`);
   revalidatePath(`/${lang}/products/${slug}`);
