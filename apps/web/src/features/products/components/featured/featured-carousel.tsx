@@ -66,7 +66,7 @@ function FeaturedProductSlide({
 
   return (
     <article
-      className={`relative isolate aspect-2/4 w-full overflow-hidden rounded-2xl md:aspect-2000/940 ${textColor}`}
+      className={`relative isolate aspect-2/3 w-full overflow-hidden rounded-2xl md:aspect-2000/940 ${textColor}`}
     >
       <picture>
         <source
