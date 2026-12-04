@@ -24,52 +24,42 @@ import { mapFeaturedProduct, mapPrismaProduct } from "./mappers";
 
 // ─── Produtos novos ───────────────────────────────────────────────────────────
 
-export const getNewProducts = cache(
-  unstable_cache(
-    async (): Promise<NewProductsResponse> => {
-      if (env.USE_MOCKS) {
-        return getMockNewProducts();
-      }
+export const getNewProducts = cache(async (): Promise<NewProductsResponse> => {
+  if (env.USE_MOCKS) {
+    return getMockNewProducts();
+  }
 
-      const products = await prisma.product.findMany({
-        take: 16,
-        orderBy: { createdAt: "desc" },
-      });
+  const products = await prisma.product.findMany({
+    take: 16,
+    orderBy: { createdAt: "desc" },
+  });
 
-      return {
-        success: true,
-        data: products.map(mapPrismaProduct),
-        ts: new Date().toISOString(),
-      };
-    },
-    ["new-products"],
-    { revalidate: 3600, tags: ["products"] },
-  ),
-);
+  return {
+    success: true,
+    data: products.map(mapPrismaProduct),
+    ts: new Date().toISOString(),
+  };
+});
 
 // ─── Produtos recomendados ────────────────────────────────────────────────────
 
 export const getRecommendedProducts = cache(
-  unstable_cache(
-    async (): Promise<NewProductsResponse> => {
-      if (env.USE_MOCKS) {
-        return getMockNewProducts();
-      }
+  async (): Promise<NewProductsResponse> => {
+    if (env.USE_MOCKS) {
+      return getMockNewProducts();
+    }
 
-      const products = await prisma.product.findMany({
-        take: 16,
-        orderBy: { rating: "desc" },
-      });
+    const products = await prisma.product.findMany({
+      take: 16,
+      orderBy: { rating: "desc" },
+    });
 
-      return {
-        success: true,
-        data: products.map(mapPrismaProduct),
-        ts: new Date().toISOString(),
-      };
-    },
-    ["recommended-products"],
-    { revalidate: 3600, tags: ["products"] },
-  ),
+    return {
+      success: true,
+      data: products.map(mapPrismaProduct),
+      ts: new Date().toISOString(),
+    };
+  },
 );
 
 // ─── Listagem paginada por cursor ─────────────────────────────────────────────
@@ -125,33 +115,29 @@ export const getProducts = cache(
 // ─── Produtos em destaque ─────────────────────────────────────────────────────
 
 export const getFeaturedProducts = cache(
-  unstable_cache(
-    async (): Promise<FeaturedProductsResponse> => {
-      if (env.USE_MOCKS) {
-        return getMockFeaturedProducts();
-      }
+  async (): Promise<FeaturedProductsResponse> => {
+    if (env.USE_MOCKS) {
+      return getMockFeaturedProducts();
+    }
 
-      const featuredRecords = await prisma.featuredProduct.findMany({
-        take: 4,
-        include: {
-          product: {
-            include: {
-              specs: true,
-            },
+    const featuredRecords = await prisma.featuredProduct.findMany({
+      take: 4,
+      include: {
+        product: {
+          include: {
+            specs: true,
           },
         },
-        orderBy: { createdAt: "desc" },
-      });
+      },
+      orderBy: { createdAt: "desc" },
+    });
 
-      return {
-        success: true,
-        data: featuredRecords.map(mapFeaturedProduct),
-        ts: new Date().toISOString(),
-      };
-    },
-    ["featured-products"],
-    { revalidate: 3600, tags: ["products", "featured"] },
-  ),
+    return {
+      success: true,
+      data: featuredRecords.map(mapFeaturedProduct),
+      ts: new Date().toISOString(),
+    };
+  },
 );
 
 // ─── Pesquisa ─────────────────────────────────────────────────────────────────
