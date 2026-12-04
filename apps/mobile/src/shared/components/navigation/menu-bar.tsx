@@ -15,8 +15,11 @@ type RouteMeta = {
 };
 
 const ROUTE_META: Record<string, RouteMeta> = {
-  "/": { title: "Template Base", subtitle: "Expo · NativeWind · Offline-First" },
-  "/explore": { title: "Explorar", subtitle: "Componentes, Rede & UI" },
+  "/": { title: "Qcena Admin", subtitle: "Gestão de Catálogo & API" },
+  "/products": { title: "Produtos", subtitle: "Catálogo, stock e especificações" },
+  "/featured": { title: "Destaques", subtitle: "Banners da homepage" },
+  "/categories": { title: "Categorias", subtitle: "Organização do catálogo" },
+  "/explore": { title: "Diagnóstico", subtitle: "Rede, Tema & NativeWind" },
   "/updates": { title: "Atualizações OTA", subtitle: "expo-updates · EAS Update" },
 };
 
@@ -51,7 +54,7 @@ export function MenuBar() {
     {
       id: "home",
       label: "Início",
-      description: "Apresentação e visão geral",
+      description: "Painel geral e contadores do catálogo",
       icon: "home",
       onPress: () => {
         setMenuOpen(false);
@@ -59,8 +62,38 @@ export function MenuBar() {
       },
     },
     {
+      id: "products",
+      label: "Produtos",
+      description: "Criar, editar e remover produtos",
+      icon: "products",
+      onPress: () => {
+        setMenuOpen(false);
+        router.navigate("/products");
+      },
+    },
+    {
+      id: "featured",
+      label: "Destaques",
+      description: "Gerir banners da homepage",
+      icon: "featured",
+      onPress: () => {
+        setMenuOpen(false);
+        router.navigate("/featured");
+      },
+    },
+    {
+      id: "categories",
+      label: "Categorias",
+      description: "Organizar categorias do catálogo",
+      icon: "categories",
+      onPress: () => {
+        setMenuOpen(false);
+        router.navigate("/categories");
+      },
+    },
+    {
       id: "explore",
-      label: "Explorar UI & Rede",
+      label: "Diagnóstico & Rede",
       description: "Testar NativeWind, StatusBar e rede",
       icon: "explore",
       onPress: () => {
@@ -96,24 +129,24 @@ export function MenuBar() {
   return (
     <View
       style={{ paddingTop: Math.max(insets.top, Platform.OS === "web" ? 12 : 8) }}
-      className="border-b border-slate-200/80 bg-surface-light-card/95 px-4 pb-3 dark:border-slate-800/90 dark:bg-surface-dark-card/95"
+      className="border-b border-qcena-border bg-surface-light-card/95 px-4 pb-3 dark:border-qcena-border-dark dark:bg-surface-dark-card/95"
     >
       <View className="mx-auto w-full max-w-3xl flex-row items-center justify-between gap-3">
         {/* Identidade e título da rota */}
         <View className="flex-1 flex-row items-center gap-3">
-          <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 shadow-sm">
+          <View className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 shadow-sm">
             <AppIcon name="layers" size={19} color="#FFFFFF" />
           </View>
           <View className="flex-1">
             <Text
               numberOfLines={1}
-              className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-50"
+              className="text-base font-extrabold tracking-tight text-qcena-foreground dark:text-qcena-foreground-dark"
             >
               {meta.title}
             </Text>
             <Text
               numberOfLines={1}
-              className="text-xs text-slate-500 dark:text-slate-400"
+              className="text-xs text-qcena-muted dark:text-qcena-muted-dark"
             >
               {meta.subtitle}
             </Text>
@@ -152,12 +185,12 @@ export function MenuBar() {
           <Pressable
             onPress={toggleColorScheme}
             accessibilityLabel="Alternar tema"
-            className="h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-surface-light-muted active:opacity-75 dark:border-slate-700 dark:bg-surface-dark-muted"
+            className="h-9 w-9 items-center justify-center rounded-xl border border-qcena-border bg-surface-light-muted active:opacity-75 dark:border-qcena-border-dark dark:bg-surface-dark-muted"
           >
             <AppIcon
               name={isDark ? "sun" : "moon"}
               size={17}
-              color={isDark ? "#FBBF24" : "#334155"}
+              color={isDark ? "#FBBF24" : "#201D1A"}
             />
           </Pressable>
 
@@ -165,12 +198,12 @@ export function MenuBar() {
           <Pressable
             onPress={() => setMenuOpen(true)}
             accessibilityLabel="Abrir menu"
-            className="relative h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-surface-light-muted active:opacity-75 dark:border-slate-700 dark:bg-surface-dark-muted"
+            className="relative h-9 w-9 items-center justify-center rounded-xl border border-qcena-border bg-surface-light-muted active:opacity-75 dark:border-qcena-border-dark dark:bg-surface-dark-muted"
           >
             <AppIcon
               name="menu"
               size={18}
-              color={isDark ? "#E2E8F0" : "#1E293B"}
+              color={isDark ? "#F5F1E8" : "#201D1A"}
             />
             {hasUpdateBadge && (
               <View className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-brand-500" />
@@ -189,16 +222,16 @@ export function MenuBar() {
       >
         <Pressable
           onPress={() => setMenuOpen(false)}
-          className="flex-1 bg-slate-950/35 px-4"
+          className="flex-1 bg-black/40 px-4"
           style={{ paddingTop: Math.max(insets.top, 12) + 54 }}
         >
           <Animated.View
             entering={FadeIn.duration(150)}
             exiting={FadeOut.duration(120)}
-            className="mx-auto w-full max-w-md self-end rounded-3xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-800 dark:bg-surface-dark-card"
+            className="mx-auto w-full max-w-md self-end rounded-3xl border border-qcena-border bg-white p-3 shadow-xl dark:border-qcena-border-dark dark:bg-surface-dark-card"
           >
             <View className="mb-2 flex-row items-center justify-between px-2 pt-1">
-              <Text className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              <Text className="text-xs font-semibold uppercase tracking-wider text-qcena-muted dark:text-qcena-muted-dark">
                 Menu Rápido
               </Text>
               <Pressable
@@ -208,7 +241,7 @@ export function MenuBar() {
                 <AppIcon
                   name="close"
                   size={16}
-                  color={isDark ? "#94A3B8" : "#64748B"}
+                  color={isDark ? "#B0A79A" : "#635B53"}
                 />
               </Pressable>
             </View>
@@ -218,33 +251,33 @@ export function MenuBar() {
                 <Pressable
                   key={item.id}
                   onPress={item.onPress}
-                  className="flex-row items-center gap-3 rounded-2xl px-3 py-2.5 active:bg-slate-100 dark:active:bg-slate-800"
+                  className="flex-row items-center gap-3 rounded-2xl px-3 py-2.5 active:bg-surface-light-muted dark:active:bg-surface-dark-muted"
                 >
                   <View className="h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950">
-                    <AppIcon name={item.icon} size={17} color="#2E7CF6" />
+                    <AppIcon name={item.icon} size={17} color="#F9572A" />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                    <Text className="text-sm font-semibold text-qcena-foreground dark:text-qcena-foreground-dark">
                       {item.label}
                     </Text>
-                    <Text className="text-xs text-slate-500 dark:text-slate-400">
+                    <Text className="text-xs text-qcena-muted dark:text-qcena-muted-dark">
                       {item.description}
                     </Text>
                   </View>
                   <AppIcon
                     name="chevronRight"
                     size={14}
-                    color={isDark ? "#64748B" : "#94A3B8"}
+                    color={isDark ? "#B0A79A" : "#635B53"}
                   />
                 </Pressable>
               ))}
             </View>
 
-            <View className="mt-2 flex-row items-center justify-between rounded-2xl bg-slate-50 px-3 py-2 dark:bg-surface-dark-muted">
-              <Text className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <View className="mt-2 flex-row items-center justify-between rounded-2xl bg-surface-light-muted px-3 py-2 dark:bg-surface-dark-muted">
+              <Text className="text-[11px] font-medium text-qcena-muted dark:text-qcena-muted-dark">
                 Ligação: {network.label}
               </Text>
-              <Text className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <Text className="text-[11px] font-medium text-qcena-muted dark:text-qcena-muted-dark">
                 OS: {Platform.OS}
               </Text>
             </View>

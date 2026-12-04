@@ -3,6 +3,9 @@ import { type StyleProp, type ViewStyle } from "react-native";
 
 export type AppIconName =
   | "home"
+  | "products"
+  | "featured"
+  | "categories"
   | "explore"
   | "updates"
   | "wifi"
@@ -17,12 +20,23 @@ export type AppIconName =
   | "shield"
   | "chevronRight"
   | "close"
-  | "info";
+  | "info"
+  | "plus"
+  | "edit"
+  | "trash"
+  | "search";
 
 type IconMapping = SymbolViewProps["name"];
 
 const ICON_MAP: Record<AppIconName, IconMapping> = {
   home: { ios: "house.fill", android: "home", web: "home" },
+  products: {
+    ios: "shippingbox.fill",
+    android: "inventory_2",
+    web: "inventory_2",
+  },
+  featured: { ios: "star.fill", android: "star", web: "star" },
+  categories: { ios: "tag.fill", android: "label", web: "label" },
   explore: { ios: "safari.fill", android: "explore", web: "explore" },
   updates: {
     ios: "arrow.down.circle.fill",
@@ -62,6 +76,10 @@ const ICON_MAP: Record<AppIconName, IconMapping> = {
   },
   close: { ios: "xmark", android: "close", web: "close" },
   info: { ios: "info.circle.fill", android: "info", web: "info" },
+  plus: { ios: "plus", android: "add", web: "add" },
+  edit: { ios: "pencil", android: "edit", web: "edit" },
+  trash: { ios: "trash.fill", android: "delete", web: "delete" },
+  search: { ios: "magnifyingglass", android: "search", web: "search" },
 };
 
 type AppIconProps = {
@@ -74,7 +92,7 @@ type AppIconProps = {
 export function AppIcon({
   name,
   size = 20,
-  color = "#2E7CF6",
+  color = "#F9572A",
   style,
 }: AppIconProps) {
   return (

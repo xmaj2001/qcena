@@ -21,10 +21,10 @@ export function FeatureCard({
   onPress,
 }: FeatureCardProps) {
   const content = (
-    <View className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-surface-dark-card">
+    <View className="rounded-2xl border border-qcena-border bg-white p-4 dark:border-qcena-border-dark dark:bg-surface-dark-card">
       <View className="flex-row items-start justify-between gap-3">
         <View className="h-10 w-10 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950">
-          <AppIcon name={icon} size={20} color="#2E7CF6" />
+          <AppIcon name={icon} size={20} color="#F9572A" />
         </View>
         {badge && (
           <View className="rounded-full bg-slate-100 px-2.5 py-1 dark:bg-surface-dark-muted">

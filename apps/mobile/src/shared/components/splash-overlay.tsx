@@ -69,7 +69,7 @@ export function SplashOverlay({ ready = true }: SplashOverlayProps) {
           .catch(() => undefined)
           .finally(() => setNativeHidden(true));
       }}
-      className="absolute inset-0 z-50 items-center justify-center bg-brand-600"
+      className="absolute inset-0 z-50 items-center justify-center bg-brand-500"
     >
       <View className="h-24 w-24 items-center justify-center rounded-3xl bg-white/15">
         <Image

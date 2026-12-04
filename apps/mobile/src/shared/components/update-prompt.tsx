@@ -31,10 +31,10 @@ export function UpdatePrompt() {
       <View className="rounded-2xl border border-brand-200 bg-white p-4 shadow-md dark:border-brand-800 dark:bg-surface-dark-card">
         <View className="flex-row items-start gap-3">
           <View className="h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-950">
-            <AppIcon name="updates" size={18} color="#2E7CF6" />
+            <AppIcon name="updates" size={18} color="#F9572A" />
           </View>
           <View className="flex-1">
-            <Text className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+            <Text className="text-sm font-semibold text-qcena-foreground dark:text-qcena-foreground-dark">
               {isUpdatePending
                 ? "Atualização pronta a aplicar"
                 : "Nova atualização disponível"}

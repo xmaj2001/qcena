@@ -121,7 +121,7 @@ export default function UpdatesScreen() {
         <View className="rounded-3xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-surface-dark-card">
           <View className="flex-row items-center justify-between gap-3">
             <View className="h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-950">
-              <AppIcon name="updates" size={22} color="#2E7CF6" />
+              <AppIcon name="updates" size={22} color="#F9572A" />
             </View>
             <View className={`rounded-full px-3 py-1 ${badgeStyle.pill}`}>
               <Text className={`text-xs font-bold ${badgeStyle.text}`}>
@@ -252,7 +252,7 @@ export default function UpdatesScreen() {
         {/* Nota de utilização do hook */}
         <View className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-surface-dark-card">
           <View className="flex-row items-center gap-2">
-            <AppIcon name="info" size={16} color="#2E7CF6" />
+            <AppIcon name="info" size={16} color="#F9572A" />
             <Text className="text-xs font-bold text-slate-900 dark:text-slate-50">
               Como usar o hook nos teus ecrãs
             </Text>

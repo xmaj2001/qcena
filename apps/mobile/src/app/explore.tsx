@@ -103,7 +103,7 @@ export default function ExploreScreen() {
               <AppIcon
                 name={isDark ? "moon" : "sun"}
                 size={18}
-                color={isDark ? "#FBBF24" : "#2E7CF6"}
+                color={isDark ? "#FBBF24" : "#F9572A"}
               />
               <Text className="text-sm font-bold text-slate-900 dark:text-slate-50">
                 StatusBar, Tema & SafeArea
