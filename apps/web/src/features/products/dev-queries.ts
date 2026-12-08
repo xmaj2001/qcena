@@ -59,7 +59,7 @@ export async function devGetAllFeatured(): Promise<
   {
     id: string;
     title: string;
-    textColor: string;
+    subtitle: string;
     bannerDesktop: string;
     createdAt: Date;
     product: {
@@ -74,7 +74,7 @@ export async function devGetAllFeatured(): Promise<
     select: {
       id: true,
       title: true,
-      textColor: true,
+      subtitle: true,
       createdAt: true,
       bannerDesktop: true,
       product: {
