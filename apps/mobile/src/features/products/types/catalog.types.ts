@@ -74,10 +74,15 @@ export type FeaturedTextColor = "light" | "dark";
 export type FeaturedListItem = {
   id: string;
   title: string;
-  textColor: string;
-  createdAt: string;
+  subtitle: string;
   bannerDesktop: string;
-  product: { name: string; slug: string };
+  createdAt: Date;
+  product: {
+    name: string;
+    slug: string;
+    price: string;
+    category: { name: string };
+  };
 };
 
 export type FeaturedDetail = {

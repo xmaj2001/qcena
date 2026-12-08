@@ -9,15 +9,18 @@ export const ProductCard = ({ product }: { product: ProductListItem }) => {
   const handlePress = () => {
     router.push(`/shop/product/${product.id}`);
   };
+  const handleEditPress = () => {
+    router.push(`/product/${product.id}/edit`);
+  };
 
   return (
     <Pressable
       key={product.id}
-      className="rounded-xl bg-white p-2.5 shadow-sm active:opacity-90"
+      className="rounded-xl border border-border/60 bg-card p-2.5 shadow-sm active:opacity-90"
       onPress={handlePress}
     >
       {/* Container da Imagem */}
-      <View className="relative h-40 w-full overflow-hidden rounded-lg bg-neutral-100">
+      <View className="relative h-40 w-full overflow-hidden rounded-lg bg-muted">
         <Image
           source={{ uri: product.images?.[0] }}
           style={{ width: "100%", height: "100%" }}
@@ -33,23 +36,32 @@ export const ProductCard = ({ product }: { product: ProductListItem }) => {
       <View className="mt-2.5 gap-0.5">
         <Text
           numberOfLines={1}
-          className="text-[11px] font-medium text-neutral-400 uppercase"
+          className="font-sans text-[11px] uppercase text-muted-foreground"
         >
           {product.category.name}
         </Text>
         <Text
           numberOfLines={1}
-          className="text-sm font-semibold text-neutral-800"
+          className="font-sans-semibold text-sm text-card-foreground"
         >
           {product.name}
         </Text>
 
         <View className="mt-1 flex-row items-center justify-between">
-          <Text className="text-base font-bold text-neutral-900">
+          <Text className="font-sans-bold text-base text-card-foreground">
             {product.price}
           </Text>
-          <Pressable className="h-7 w-7 items-center justify-center rounded-full bg-primary active:opacity-70">
-            <Ionicons name="pencil" size={16} color="#ffffff" />
+          <Pressable
+            onPress={(e) => {
+              e.stopPropagation();
+              handleEditPress();
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={`Editar ${product.name}`}
+            hitSlop={8}
+            className="h-7 w-7 items-center justify-center rounded-full bg-primary active:opacity-70"
+          >
+            <Ionicons name="pencil" size={14} color="#ffffff" />
           </Pressable>
         </View>
       </View>

@@ -4,10 +4,12 @@ import {
   getAllCategories,
   getAllFeatured,
   getAllProducts,
+  getProductById,
 } from "../queries/catalog.queries";
 import type {
   CategoryItem,
   FeaturedListItem,
+  ProductDetail,
   ProductListItem,
 } from "../types/catalog.types";
 
@@ -82,6 +84,17 @@ export function useProductsList() {
 
 export function useFeaturedList() {
   return useAsyncResource<FeaturedListItem[]>(getAllFeatured, []);
+}
+
+export function useProductDetail(id?: string) {
+  const fetcher = useCallback(async () => {
+    if (!id) {
+      throw new Error("ID do produto não informado.");
+    }
+    return getProductById(id);
+  }, [id]);
+
+  return useAsyncResource<ProductDetail | null>(fetcher, null);
 }
 
 export function useCatalogOverview() {
