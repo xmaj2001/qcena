@@ -76,6 +76,7 @@ export type FeaturedListItem = {
   title: string;
   textColor: string;
   createdAt: string;
+  bannerDesktop: string;
   product: { name: string; slug: string };
 };
 

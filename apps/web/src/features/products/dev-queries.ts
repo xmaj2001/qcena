@@ -62,7 +62,12 @@ export async function devGetAllFeatured(): Promise<
     textColor: string;
     bannerDesktop: string;
     createdAt: Date;
-    product: { name: string; slug: string };
+    product: {
+      name: string;
+      slug: string;
+      price: string;
+      category: { name: string };
+    };
   }[]
 > {
   return prisma.featuredProduct.findMany({
@@ -72,7 +77,18 @@ export async function devGetAllFeatured(): Promise<
       textColor: true,
       createdAt: true,
       bannerDesktop: true,
-      product: { select: { name: true, slug: true } },
+      product: {
+        select: {
+          name: true,
+          slug: true,
+          price: true,
+          category: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
     },
     orderBy: { createdAt: "desc" },
   });
