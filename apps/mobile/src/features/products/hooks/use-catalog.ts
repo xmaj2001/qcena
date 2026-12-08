@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
 import { ApiClientError } from "@/shared/lib/api-client";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   getAllCategories,
   getAllFeatured,
@@ -11,7 +11,7 @@ import type {
   ProductListItem,
 } from "../types/catalog.types";
 
-function toErrorMessage(error: unknown): string {
+export function toErrorMessage(error: unknown): string {
   if (error instanceof ApiClientError) {
     if (error.fields.length > 0) {
       const detail = error.fields
@@ -21,9 +21,7 @@ function toErrorMessage(error: unknown): string {
     }
     return error.message;
   }
-  if (error instanceof Error) {
-    return error.message;
-  }
+  if (error instanceof Error) return error.message;
   return "Ocorreu um erro inesperado ao comunicar com a API.";
 }
 
@@ -43,31 +41,32 @@ function useAsyncResource<T>(
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const requestId = useRef(0);
 
   const load = useCallback(
     async (silent = false) => {
-      if (silent) {
-        setIsRefreshing(true);
-      } else {
-        setIsLoading(true);
-      }
+      const id = ++requestId.current;
+      if (silent) setIsRefreshing(true);
+      else setIsLoading(true);
       setError(null);
 
       try {
         const result = await fetcher();
-        setData(result);
+        if (id === requestId.current) setData(result);
       } catch (err) {
-        setError(toErrorMessage(err));
+        if (id === requestId.current) setError(toErrorMessage(err));
       } finally {
-        setIsLoading(false);
-        setIsRefreshing(false);
+        if (id === requestId.current) {
+          setIsLoading(false);
+          setIsRefreshing(false);
+        }
       }
     },
     [fetcher],
   );
 
   useEffect(() => {
-    void load(false);
+    void load();
   }, [load]);
 
   return { data, isLoading, isRefreshing, error, reload: load };
@@ -101,5 +100,3 @@ export function useCatalogOverview() {
     featured: [] as FeaturedListItem[],
   });
 }
-
-export { toErrorMessage };

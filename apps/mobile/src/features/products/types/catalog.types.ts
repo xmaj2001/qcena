@@ -39,6 +39,7 @@ export type ProductListItem = {
   rating: number;
   createdAt: string;
   category: { name: string };
+  images: string[];
 };
 
 export type ProductDetail = {

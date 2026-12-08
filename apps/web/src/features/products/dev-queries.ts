@@ -60,6 +60,7 @@ export async function devGetAllFeatured(): Promise<
     id: string;
     title: string;
     textColor: string;
+    bannerDesktop: string;
     createdAt: Date;
     product: { name: string; slug: string };
   }[]
@@ -70,6 +71,7 @@ export async function devGetAllFeatured(): Promise<
       title: true,
       textColor: true,
       createdAt: true,
+      bannerDesktop: true,
       product: { select: { name: true, slug: true } },
     },
     orderBy: { createdAt: "desc" },

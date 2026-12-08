@@ -9,13 +9,15 @@ import { Poppins_800ExtraBold } from "@expo-google-fonts/poppins/800ExtraBold";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useColorScheme } from "nativewind";
+import { cssInterop, useColorScheme } from "nativewind";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { SplashOverlay } from "@/shared/components/splash-overlay";
 import { UpdatesProvider } from "@/shared/updates";
+import { Image } from "expo-image";
 import { StatusBar } from "expo-status-bar";
 
+cssInterop(Image, { className: "style" });
 // cssInterop(Tabs, { className: "style" });
 
 SplashScreen.preventAutoHideAsync();

@@ -1,14 +1,32 @@
-import { Recommendation } from "@/features/products/components/recommendation";
+import { useProductsList } from "@/features/products";
+import { ProductGrid } from "@/features/products/components/product-grid";
 import TopBar from "@/shared/components/top-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const {
+    data: products,
+    isLoading,
+    isRefreshing,
+    error,
+    reload,
+  } = useProductsList();
 
+  async function handleRefresh() {
+    await reload(true);
+  }
   return (
     <View className="flex-1" style={{ paddingTop: insets.top }}>
       <ScrollView
@@ -16,6 +34,14 @@ export default function HomeScreen() {
           paddingTop: 8,
           paddingBottom: insets.bottom + 140,
         }}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={() => void handleRefresh()}
+            tintColor="#F9572A"
+            colors={["#F9572A"]}
+          />
+        }
       >
         {/* Header */}
         <TopBar />
@@ -75,7 +101,14 @@ export default function HomeScreen() {
         {/* <CategoriesSession /> */}
 
         {/* Recomendação */}
-        <Recommendation />
+        <ProductGrid
+          data={products}
+          error={error}
+          isLoading={isLoading}
+          isRefreshing={isLoading}
+          onRefresh={handleRefresh}
+          onRetry={handleRefresh}
+        />
       </ScrollView>
     </View>
   );
