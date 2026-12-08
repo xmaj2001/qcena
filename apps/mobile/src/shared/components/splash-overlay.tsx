@@ -51,7 +51,7 @@ export function SplashOverlay({ ready = true }: SplashOverlayProps) {
         if (finished) {
           scheduleOnRN(setVisible, false);
         }
-      }
+      },
     );
   }, [nativeHidden, opacity, ready, scale]);
 
@@ -62,20 +62,20 @@ export function SplashOverlay({ ready = true }: SplashOverlayProps) {
   return (
     <Animated.View
       pointerEvents="none"
-      style={animatedStyle}
+      // style={animatedStyle}
       onLayout={() => {
         if (nativeHidden) return;
         SplashScreen.hideAsync()
           .catch(() => undefined)
           .finally(() => setNativeHidden(true));
       }}
-      className="absolute inset-0 z-50 items-center justify-center bg-brand-500"
+      className="absolute inset-0 z-50 items-center justify-center bg-[#FBF5E9]"
     >
-      <View className="h-24 w-24 items-center justify-center rounded-3xl bg-white/15">
+      <View className="h-64 w-64 items-center justify-center">
         <Image
           source={require("@/assets/images/expo-logo.png")}
           contentFit="contain"
-          style={{ width: 64, height: 60 }}
+          // style={{ width: 64, height: 60 }}
         />
       </View>
     </Animated.View>

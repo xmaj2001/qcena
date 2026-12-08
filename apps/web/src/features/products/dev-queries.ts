@@ -35,6 +35,7 @@ export async function devGetAllProducts(): Promise<
     rating: number;
     createdAt: Date;
     category: { name: string };
+    images: string[];
   }[]
 > {
   return prisma.product.findMany({
@@ -47,6 +48,7 @@ export async function devGetAllProducts(): Promise<
       rating: true,
       createdAt: true,
       category: { select: { name: true } },
+      images: true,
     },
     orderBy: { createdAt: "desc" },
   });
